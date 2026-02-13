@@ -8,36 +8,40 @@ namespace SOLID.BusinessLogic
     {
         private readonly ILogger _logger;
         private readonly IOrderRepository _repository;
-        private readonly IPaymentProcessor _processor;
+        private readonly IPaymentStrategy _strategy;
         private readonly IFileOrderPresistance _presistance;
         private readonly INotifier _notifier;
         private readonly IOrderValidator _validator;
+        private readonly IOrderEventPublisher _eventPublisher;
 
         public OrderService(
             ILogger logger,
             IOrderRepository repository,
-            IPaymentProcessor processor,
+            IPaymentStrategy strategy,
             IFileOrderPresistance presistance,
             INotifier notifier,
-            IOrderValidator validator)
+            IOrderValidator validator,
+            IOrderEventPublisher eventPublisher)
         {
             _logger = logger;
             _repository = repository;
-            _processor = processor;
+            _strategy = strategy;
             _presistance = presistance;
             _notifier = notifier;
             _validator = validator;
+            _eventPublisher = eventPublisher;
         }
-        public void ProcessOrder(List<IPaymentMethod> methods, Order order)
+        public void ProcessOrder(Order order)
         {
             _validator.ValidateOrder(order);
 
-            _processor.ProcessPaymentType(order, methods, _logger);
+            _strategy.ProcessPayment(_logger, order.Total);
 
             _presistance.SaveOrderId(order, _repository);
 
-            _notifier.SendEmail(order, _logger);
+            _eventPublisher.Notify(order, _logger);
 
+            _notifier.SendEmail(order, _logger);
         }
     }
 }

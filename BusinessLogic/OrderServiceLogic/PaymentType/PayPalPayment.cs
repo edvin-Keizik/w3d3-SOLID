@@ -2,12 +2,11 @@
 
 namespace SOLID.BusinessLogic.OrderServiceLogic.PaymentType
 {
-    public class PayPalPayment : IPaymentMethod
+    public class PayPalPayment : IPaymentStrategy
     {
-        public string SupportedMethod => "PayPal";
-        public void ProcessPayment(ILogger logger)
+        public void ProcessPayment(ILogger logger, decimal amount)
         {
-            logger.Log("Paid with PayPal");
+            logger.Log($"Paid {amount}$ with PayPal");
         }
     }
 }

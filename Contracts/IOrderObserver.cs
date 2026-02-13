@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 
 namespace SOLID.Contracts
 {
-    public interface IPaymentProcessor
+    public interface IOrderObserver
     {
-        void ProcessPaymentType(Order order, IEnumerable<IPaymentMethod> avalibleMethods, ILogger logger);
+        void Update(Order order, ILogger logger);
     }
 }

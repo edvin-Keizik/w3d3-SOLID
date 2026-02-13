@@ -1,13 +1,13 @@
-﻿using SOLID.Contracts;
+﻿
+using SOLID.Contracts;
 
 namespace SOLID.BusinessLogic.OrderServiceLogic.PaymentType
 {
     public class BitcoinPayment : ICryptoPayment
     {
-        public string SupportedMethod => "Bitcoin";
-        public void ProcessPayment(ILogger logger)
+        public void ProcessPayment(ILogger logger, decimal amount)
         {
-            logger.Log("Bitcoin payment initiated. Waiting for wallet...");
+            logger.Log($"Bitcoin payment initiated. Waiting for wallet...({amount}$)");
             ProcessWithWallet(logger);
         }
         public void ProcessWithWallet(ILogger logger)

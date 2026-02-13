@@ -2,12 +2,11 @@
 
 namespace SOLID.BusinessLogic.OrderServiceLogic.PaymentType
 {
-    public class CreditCardPayment : IPaymentMethod
+    public class CreditCardPayment : IPaymentStrategy
     {
-        public string SupportedMethod => "CreditCard";
-        public void ProcessPayment(ILogger logger)
+        public void ProcessPayment(ILogger logger, decimal amount)
         {
-            logger.Log("Paid with credit card");
+            logger.Log($"Paid {amount}$ with credit card");
         }
     }
 }
