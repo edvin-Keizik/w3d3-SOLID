@@ -8,6 +8,6 @@ namespace SOLID.Contracts
 {
     public interface IOrderFacade
     {
-        void PlaceOrder(int orderId, decimal amount, string email);
+        Task PlaceOrder(int orderId, decimal amount, string email, string method);
     }
 }

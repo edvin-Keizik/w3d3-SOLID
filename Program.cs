@@ -14,10 +14,7 @@ namespace SOLID
 
             IOrderFacade facade = new OrderFacade();
 
-            facade.PlaceOrder(1, 859, "brown@gmail.com");
-            facade.PlaceOrder(2, 279, "cowboy@yahoo.com");
-
-
+            facade.PlaceOrder(1, 859, "brown@gmail.com", "bitcoin");
         }
     }
 }

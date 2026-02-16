@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 
 namespace SOLID.Contracts
 {
-    public interface INotifier
+    public interface IPaymentStep
     {
-        void SendEmail(Order order, ILogger logger);
+        Task Handle(Order order, ILogger logger, Func<Task> next);
     }
 }
